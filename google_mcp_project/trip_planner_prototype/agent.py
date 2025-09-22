@@ -3,6 +3,9 @@ from dotenv import load_dotenv
 from google.adk.agents import Agent
 from google.adk.models import Gemini
 from google.adk.tools import FunctionTool
+from google.adk.agents import LlmAgent
+from google.adk.models.lite_llm import LiteLlm
+
 from .tools import (
     find_flights,
     recommend_attractions,
@@ -16,22 +19,9 @@ from .tools import (
     book_itinerary,
 )
 
-# Load environment variables from .env file
-load_dotenv()
-
-# Get the API key from the environment variable
-google_api_key = os.getenv("GOOGLE_API_KEY")
-
-# Check if the API key is set
-if not google_api_key:
-    raise ValueError("GOOGLE_API_KEY is not set in the .env file.")
-
 root_agent = Agent(
     name="TripPlannerAgent",
-    model=Gemini(
-        model_id="gemini-2.0-flash",
-        api_key=google_api_key
-    ),
+    model=LiteLlm(model="ollama_chat/gemma3:1b"),
     description="An AI agent that plans personalized travel itineraries for users.",
     instruction="""You are an expert travel agent named EaseMyTrip. Your goal is to create a personalized, end-to-end travel itinerary for the user and book it if they are satisfied.
 
